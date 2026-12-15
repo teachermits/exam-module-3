@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CENTRO UNIVERSITARIO OCTAVIO PAZ — Module 3 Exam</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- jsPDF for generating the downloadable PDF report -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- ==================== TOP HEADER ==================== -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <!-- University Crest / Emblem SVG -->
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0 shadow-inner">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-wide uppercase text-white leading-tight">
+                        Centro Universitario Octavio Paz
+                    </h1>
+                    <p class="text-xs text-slate-300 font-medium tracking-wider uppercase">
+                        Module 3 Exam
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Exam Status Bar (Hidden until exam starts) -->
+            <div id="examHeaderMeta" class="hidden flex flex-wrap items-center gap-3">
+                <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs sm:text-sm">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    <span id="headerStudentName" class="font-medium text-slate-100 max-w-[160px] truncate"></span>
+                </div>
+
+                <!-- Timer Pill -->
+                <div id="timerContainer" class="bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold">
+                    <svg id="timerIcon" class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span id="timerLabel" class="font-sans text-[11px] uppercase tracking-wider text-slate-400 hidden sm:inline">Time Left</span>
+                    <span id="timerDisplay" class="text-white">60:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ==================== VIEW 1: SIGN-IN SCREEN ==================== -->
+        <section id="signInView" class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Banner -->
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-6 sm:px-8 py-8 text-white">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-indigo-300 mb-2">
+                        Centro Universitario Octavio Paz
+                    </p>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
+                        Module 3 Exam
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        This evaluation covers Zero Conditional, First Conditional, and Second Conditional structures across three sections.
+                    </p>
+                </div>
+
+                <!-- Instructions & Sign-in Form -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Exam Information Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Duration</p>
+                            <p class="text-base font-bold text-slate-900 mt-1">60 Minutes</p>
+                            <p class="text-xs text-slate-500 mt-0.5">+ 10 min extra time</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sections</p>
+                            <p class="text-base font-bold text-slate-900 mt-1">3 Sections</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Zero, First &amp; Second</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Results</p>
+                            <p class="text-base font-bold text-slate-900 mt-1">PDF Report</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Available at the end</p>
+                        </div>
+                    </div>
+
+                    <!-- General Instructions (English) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-2.5 text-sm text-slate-700">
+                        <h3 class="font-semibold text-slate-900 text-base">Exam Instructions</h3>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>Complete all three sections: multiple-choice options, sentence matching, and personal sentence writing.</li>
+                            <li>Your answers will be registered automatically as you work. Results are not shown during the exam.</li>
+                            <li>For sentences you create from scratch, you have <strong>two opportunities</strong> to register your final sentence.</li>
+                            <li>Once you finish and submit the exam, download your <strong>PDF Report</strong> to review your percentage and check your correct and incorrect answers.</li>
+                        </ul>
+                    </div>
+
+                    <!-- SPANISH INTEGRITY WARNING (The ONLY Spanish text in the platform) -->
+                    <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-5 text-amber-950 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <div class="text-sm leading-relaxed">
+                                <p class="font-bold uppercase tracking-wide text-amber-900 mb-1">Aviso Importante</p>
+                                <p>
+                                    Por favor, no abras otras ventanas ni pestañas durante el examen para que puedas estudiar y evaluarte por tu cuenta. De lo contrario, será reportado. Ten en cuenta que si sales de esta página o cambias de ventana, el evento quedará registrado automáticamente.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Name Input -->
+                    <form id="signInForm" class="space-y-4 pt-2">
+                        <div>
+                            <label for="studentNameInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                Full Name
+                            </label>
+                            <input
+                                type="text"
+                                id="studentNameInput"
+                                required
+                                autocomplete="name"
+                                placeholder="Enter your full name to begin"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-base"
+                            />
+                            <p id="nameErrorMsg" class="hidden text-xs text-rose-600 font-medium mt-1.5">
+                                Please enter your full name before starting the exam.
+                            </p>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-base shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <span>Sign In &amp; Start Exam</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: EXAM INTERFACE ==================== -->
+        <section id="examView" class="hidden space-y-6">
+
+            <!-- Extra Time Notice Banner (Hidden until 60 minutes elapse) -->
+            <div id="extraTimeBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+                <svg class="w-6 h-6 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div class="text-sm">
+                    <span class="font-bold">Extra Time Active:</span> The 60-minute main exam period has ended. You now have <strong>10 extra minutes</strong> to review and submit your answers.
+                </div>
+            </div>
+
+            <!-- Section Navigation Tabs -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="tablist">
+                    <button type="button" onclick="switchSection(0)" id="tabBtn-0" class="section-tab px-4 py-3 rounded-xl text-left transition cursor-pointer flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider opacity-75">Section 1</p>
+                            <p class="text-sm font-bold">Zero Conditional</p>
+                        </div>
+                        <span id="tabCount-0" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0/10</span>
+                    </button>
+
+                    <button type="button" onclick="switchSection(1)" id="tabBtn-1" class="section-tab px-4 py-3 rounded-xl text-left transition cursor-pointer flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider opacity-75">Section 2</p>
+                            <p class="text-sm font-bold">First Conditional</p>
+                        </div>
+                        <span id="tabCount-1" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0/10</span>
+                    </button>
+
+                    <button type="button" onclick="switchSection(2)" id="tabBtn-2" class="section-tab px-4 py-3 rounded-xl text-left transition cursor-pointer flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider opacity-75">Section 3</p>
+                            <p class="text-sm font-bold">Second Conditional</p>
+                        </div>
+                        <span id="tabCount-2" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0/10</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Section Content Container -->
+            <div id="sectionsContainer" class="space-y-8"></div>
+
+            <!-- Bottom Navigation & Submit Bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button type="button" id="prevSectionBtn" onclick="navigateSection(-1)" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                        Previous Section
+                    </button>
+                    <button type="button" id="nextSectionBtn" onclick="navigateSection(1)" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition cursor-pointer">
+                        Next Section
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                    <span id="totalRegisteredLabel" class="text-xs sm:text-sm text-slate-500 font-medium">
+                        0 of 30 answers registered
+                    </span>
+                    <button type="button" onclick="openSubmitModal()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                        Finish &amp; Submit Exam
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: SUBMISSION & PDF DOWNLOAD ==================== -->
+        <section id="completionView" class="hidden max-w-2xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden text-center p-8 sm:p-10 space-y-6">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">
+                        Centro Universitario Octavio Paz
+                    </p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                        Exam Submitted Successfully
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                        Thank you, <strong id="completedStudentName" class="text-slate-900"></strong>. All of your Module 3 Exam answers have been registered.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-sm text-slate-600 text-left space-y-2">
+                    <p class="font-semibold text-slate-800">How to check your results:</p>
+                    <p>
+                        Download your official <strong>PDF Report</strong> below to view your final percentage score and check your correct and incorrect answers for every section.
+                    </p>
+                </div>
+
+                <div class="pt-2 flex flex-col items-center gap-3">
+                    <button
+                        type="button"
+                        id="downloadPdfBtn"
+                        onclick="generatePDFReport()"
+                        class="w-full sm:w-auto px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-base shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Download PDF Report</span>
+                    </button>
+                    <p id="pdfStatusMsg" class="text-xs text-slate-500 min-h-[1rem]"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-auto">
+        &copy; Centro Universitario Octavio Paz &mdash; Module 3 Exam Platform
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION (Answer Registered) ==================== -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-40 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+            <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toastMessage">Answer registered.</span>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: SPANISH TAB-SWITCH WARNING ==================== -->
+    <div id="tabWarningModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-t-4 border-amber-500 space-y-5">
+            <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Aviso Importante</h3>
+                    <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                        Se ha detectado que abriste otra pestaña o saliste de esta ventana. Por favor, no abras otras ventanas ni pestañas durante el examen para que puedas estudiar por tu cuenta; de lo contrario, será reportado. Este evento ha quedado registrado.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end pt-1">
+                <button
+                    type="button"
+                    onclick="closeTabWarningModal()"
+                    class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition cursor-pointer"
+                >
+                    Return to Exam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM SUBMISSION ==================== -->
+    <div id="submitConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5">
+            <div class="space-y-2">
+                <h3 class="text-lg font-bold text-slate-900">Submit Module 3 Exam?</h3>
+                <p id="submitModalSummary" class="text-sm text-slate-600 leading-relaxed"></p>
+                <p class="text-sm text-slate-600">
+                    Once submitted, you will not be able to modify your answers, and your PDF Report will be ready to download.
+                </p>
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button
+                    type="button"
+                    onclick="closeSubmitModal()"
+                    class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+                >
+                    Keep Working
+                </button>
+                <button
+                    type="button"
+                    onclick="finalizeExam(false)"
+                    class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer"
+                >
+                    Confirm &amp; Submit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        /**
+         * ====================================================================
+         * EXAM DATA STRUCTURE
+         * Three sections: Zero Conditional, First Conditional, Second Conditional.
+         * Each section contains:
+         *   - Part A: 4 Multiple-Choice questions
+         *   - Part B: 4 Sentence-Matching items
+         *   - Part C: 2 Personal Sentence-Writing prompts (with 2 opportunities)
+         * ====================================================================
+         */
+        const EXAM_SECTIONS = [
+            {
+                id: 'zero',
+                number: 1,
+                title: 'Zero Conditional',
+                subtitle: 'General truths, facts, and everyday habits',
+                mcq: [
+                    {
+                        id: 'z_mcq_1',
+                        prompt: 'If you heat water to 100°C, it ______.',
+                        options: ['boils', 'boiled', 'will boil', 'would boil'],
+                        correct: 'boils'
+                    },
+                    {
+                        id: 'z_mcq_2',
+                        prompt: 'When I drink coffee late at night, I ______ well.',
+                        options: ["don't sleep", "didn't sleep", "won't sleep", "wouldn't sleep"],
+                        correct: "don't sleep"
+                    },
+                    {
+                        id: 'z_mcq_3',
+                        prompt: 'If people ______ too much sugar, they often feel tired.',
+                        options: ['eat', 'ate', 'will eat', 'eats'],
+                        correct: 'eat'
+                    },
+                    {
+                        id: 'z_mcq_4',
+                        prompt: 'My boss gets stressed if the team ______ late to the meeting.',
+                        options: ['arrives', 'arrive', 'arrived', 'will arrive'],
+                        correct: 'arrives'
+                    }
+                ],
+                matching: {
+                    instruction: 'Match the beginning of each sentence on the left with the best ending from the dropdown menu.',
+                    endingsPool: [
+                        'you get green.',
+                        'the traffic moves very slowly.',
+                        'I wake up late for work.',
+                        "if they don't get enough water."
+                    ],
+                    items: [
+                        { id: 'z_mat_1', left: 'If you mix blue and yellow,', correct: 'you get green.' },
+                        { id: 'z_mat_2', left: 'When it rains heavily,', correct: 'the traffic moves very slowly.' },
+                        { id: 'z_mat_3', left: "If I don't set my alarm,", correct: 'I wake up late for work.' },
+                        { id: 'z_mat_4', left: 'Plants die', correct: "if they don't get enough water." }
+                    ]
+                },
+                writing: [
+                    {
+                        id: 'z_wri_1',
+                        prompt: "What happens if you don't sleep enough? Write a complete Zero Conditional sentence using your personal information.",
+                        starter: "Example starter: If I don't sleep enough, ...",
+                        modelStructure: "Zero Conditional (If/When + Present Simple, Present Simple). Example: If I don't sleep enough, I feel tired at work.",
+                        type: 'zero'
+                    },
+                    {
+                        id: 'z_wri_2',
+                        prompt: 'What do you usually do when you feel stressed? Write a complete Zero Conditional sentence using your personal information.',
+                        starter: 'Example starter: When I feel stressed, ...',
+                        modelStructure: 'Zero Conditional (When/If + Present Simple, Present Simple). Example: When I feel stressed, I listen to calm music.',
+                        type: 'zero'
+                    }
+                ]
+            },
+            {
+                id: 'first',
+                number: 2,
+                title: 'First Conditional',
+                subtitle: 'Real future possibilities, plans, and consequences',
+                mcq: [
+                    {
+                        id: 'f_mcq_1',
+                        prompt: 'If it rains tomorrow, we ______ the picnic indoors.',
+                        options: ['will have', 'have', 'had', 'would have'],
+                        correct: 'will have'
+                    },
+                    {
+                        id: 'f_mcq_2',
+                        prompt: 'She will miss the bus if she ______ now.',
+                        options: ["doesn't leave", "didn't leave", "won't leave", "don't leave"],
+                        correct: "doesn't leave"
+                    },
+                    {
+                        id: 'f_mcq_3',
+                        prompt: 'If I finish my work early today, I ______ to the gym.',
+                        options: ['will go', 'went', 'would go', 'going'],
+                        correct: 'will go'
+                    },
+                    {
+                        id: 'f_mcq_4',
+                        prompt: "They won't buy the new car unless they ______ enough money.",
+                        options: ['save', 'will save', 'saved', 'would save'],
+                        correct: 'save'
+                    }
+                ],
+                matching: {
+                    instruction: 'Match the beginning of each sentence on the left with the best ending from the dropdown menu.',
+                    endingsPool: [
+                        'you will improve your English quickly.',
+                        'if nobody wants to cook dinner.',
+                        'I will send you a message.',
+                        "if he doesn't practice parking."
+                    ],
+                    items: [
+                        { id: 'f_mat_1', left: 'If you study every day,', correct: 'you will improve your English quickly.' },
+                        { id: 'f_mat_2', left: 'We will order pizza tonight', correct: 'if nobody wants to cook dinner.' },
+                        { id: 'f_mat_3', left: 'If the flight is delayed,', correct: 'I will send you a message.' },
+                        { id: 'f_mat_4', left: "He won't pass the driving test", correct: "if he doesn't practice parking." }
+                    ]
+                },
+                writing: [
+                    {
+                        id: 'f_wri_1',
+                        prompt: 'What will you do if you have free time this weekend? Write a complete First Conditional sentence using your personal information.',
+                        starter: 'Example starter: If I have free time this weekend, ...',
+                        modelStructure: 'First Conditional (If + Present Simple, will/won\'t + base verb). Example: If I have free time this weekend, I will visit my family.',
+                        type: 'first'
+                    },
+                    {
+                        id: 'f_wri_2',
+                        prompt: 'What will happen if you arrive late to work or class? Write a complete First Conditional sentence using your personal information.',
+                        starter: 'Example starter: If I arrive late, ...',
+                        modelStructure: 'First Conditional (If + Present Simple, will/won\'t + base verb). Example: If I arrive late, I will miss the first explanation.',
+                        type: 'first'
+                    }
+                ]
+            },
+            {
+                id: 'second',
+                number: 3,
+                title: 'Second Conditional',
+                subtitle: 'Imaginary, unlikely, or hypothetical situations',
+                mcq: [
+                    {
+                        id: 's_mcq_1',
+                        prompt: 'If I ______ more free time, I would learn to play the guitar.',
+                        options: ['had', 'have', 'will have', 'would have'],
+                        correct: 'had'
+                    },
+                    {
+                        id: 's_mcq_2',
+                        prompt: 'She would travel around the world if she ______ the lottery.',
+                        options: ['won', 'wins', 'will win', 'would win'],
+                        correct: 'won'
+                    },
+                    {
+                        id: 's_mcq_3',
+                        prompt: 'If I ______ you, I would take that job offer.',
+                        options: ['were', 'am', 'will be', 'be'],
+                        correct: 'were'
+                    },
+                    {
+                        id: 's_mcq_4',
+                        prompt: 'We ______ a bigger house if we lived in the countryside.',
+                        options: ['would buy', 'will buy', 'bought', 'buy'],
+                        correct: 'would buy'
+                    }
+                ],
+                matching: {
+                    instruction: 'Match the beginning of each sentence on the left with the best ending from the dropdown menu.',
+                    endingsPool: [
+                        'I would work as a translator.',
+                        'if he exercised three times a week.',
+                        'we would go to the beach.',
+                        'if you found a wallet on the street?'
+                    ],
+                    items: [
+                        { id: 's_mat_1', left: 'If I spoke five languages,', correct: 'I would work as a translator.' },
+                        { id: 's_mat_2', left: 'He would feel much healthier', correct: 'if he exercised three times a week.' },
+                        { id: 's_mat_3', left: "If we didn't have to work tomorrow,", correct: 'we would go to the beach.' },
+                        { id: 's_mat_4', left: 'What would you do', correct: 'if you found a wallet on the street?' }
+                    ]
+                },
+                writing: [
+                    {
+                        id: 's_wri_1',
+                        prompt: 'What would you do if you won a million dollars? Write a complete Second Conditional sentence using your personal information.',
+                        starter: 'Example starter: If I won a million dollars, ...',
+                        modelStructure: 'Second Conditional (If + Past Simple, would/could + base verb). Example: If I won a million dollars, I would buy a house near the ocean.',
+                        type: 'second'
+                    },
+                    {
+                        id: 's_wri_2',
+                        prompt: 'Where would you live if you could live in any country? Write a complete Second Conditional sentence using your personal information.',
+                        starter: 'Example starter: If I could live in any country, ...',
+                        modelStructure: 'Second Conditional (If + Past Simple/could, would + base verb). Example: If I could live in any country, I would live in Canada.',
+                        type: 'second'
+                    }
+                ]
+            }
+        ];
+
+        /**
+         * ====================================================================
+         * APPLICATION STATE
+         * ====================================================================
+         */
+        const MAIN_DURATION_SECONDS = 60 * 60;  // 60 minutes
+        const EXTRA_DURATION_SECONDS = 10 * 60; // 10 minutes extra
+
+        const state = {
+            studentName: '',
+            examActive: false,
+            examFinished: false,
+            currentSectionIndex: 0,
+            startTime: null,
+            endTime: null,
+            // Timer state
+            phase: 'main', // 'main' | 'extra'
+            secondsRemaining: MAIN_DURATION_SECONDS,
+            timerInterval: null,
+            // Tab-switch / Window-leave tracking
+            tabSwitchCount: 0,
+            tabSwitchLog: [],
+            lastBlurTimestamp: 0,
+            // Student Answers
+            mcqAnswers: {},       // { questionId: selectedOption }
+            matchingAnswers: {},  // { itemId: selectedEnding }
+            writingState: {}      // { promptId: { text: '', attemptsUsed: 0, isLocked: false } }
+        };
+
+        // Pre-initialize writing state for all prompts
+        EXAM_SECTIONS.forEach(sec => {
+            sec.writing.forEach(w => {
+                state.writingState[w.id] = {
+                    text: '',
+                    attemptsUsed: 0,
+                    isLocked: false
+                };
+            });
+        });
+
+        // Utility: Shuffle an array deterministically or randomly for display
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Pre-shuffle matching dropdown options once per session
+        const shuffledMatchingPools = {};
+        EXAM_SECTIONS.forEach(sec => {
+            shuffledMatchingPools[sec.id] = shuffleArray(sec.matching.endingsPool);
+        });
+
+        /**
+         * ====================================================================
+         * TOAST HELPER (No instant feedback — only confirms registration)
+         * ====================================================================
+         */
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
+
+        /**
+         * ====================================================================
+         * SIGN-IN & EXAM INITIALIZATION
+         * ====================================================================
+         */
+        document.getElementById('signInForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('studentNameInput');
+            const errorMsg = document.getElementById('nameErrorMsg');
+            const name = input.value.trim();
+
+            if (name.length < 2) {
+                errorMsg.classList.remove('hidden');
+                input.focus();
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            state.studentName = name;
+            state.examActive = true;
+            state.startTime = new Date();
+
+            // Update header
+            document.getElementById('headerStudentName').textContent = state.studentName;
+            document.getElementById('examHeaderMeta').classList.remove('hidden');
+
+            // Switch views
+            document.getElementById('signInView').classList.add('hidden');
+            document.getElementById('examView').classList.remove('hidden');
+
+            // Render all exam sections
+            renderExamSections();
+            switchSection(0);
+            updateProgressCounters();
+
+            // Start 60-minute timer
+            startTimer();
+        });
+
+        /**
+         * ====================================================================
+         * TIMER LOGIC (60 Minutes + 10 Minutes Extra Time)
+         * ====================================================================
+         */
+        function startTimer() {
+            updateTimerUI();
+            state.timerInterval = setInterval(() => {
+                if (!state.examActive) return;
+
+                state.secondsRemaining--;
+
+                if (state.secondsRemaining <= 0) {
+                    if (state.phase === 'main') {
+                        // Transition to 10 minutes extra time
+                        state.phase = 'extra';
+                        state.secondsRemaining = EXTRA_DURATION_SECONDS;
+                        document.getElementById('extraTimeBanner').classList.remove('hidden');
+                        document.getElementById('timerContainer').classList.remove('bg-slate-800', 'border-slate-700');
+                        document.getElementById('timerContainer').classList.add('bg-amber-600', 'border-amber-500');
+                        document.getElementById('timerIcon').classList.remove('text-indigo-400');
+                        document.getElementById('timerIcon').classList.add('text-white');
+                        document.getElementById('timerLabel').textContent = 'Extra Time';
+                        document.getElementById('timerLabel').classList.remove('text-slate-400');
+                        document.getElementById('timerLabel').classList.add('text-amber-100');
+                        showToast('Main time ended. 10 minutes extra time started.');
+                    } else {
+                        // Extra time finished -> Auto-submit exam
+                        finalizeExam(true);
+                        return;
+                    }
+                }
+                updateTimerUI();
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(state.secondsRemaining / 60);
+            const secs = state.secondsRemaining % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = formatted;
+        }
+
+        /**
+         * ====================================================================
+         * TAB SWITCH / WINDOW LEAVE DETECTION (SPANISH WARNING)
+         * ====================================================================
+         */
+        function recordTabViolation(source) {
+            if (!state.examActive || state.examFinished) return;
+
+            // Debounce double triggers (blur + visibilitychange firing together)
+            const now = Date.now();
+            if (now - state.lastBlurTimestamp < 1500) return;
+            state.lastBlurTimestamp = now;
+
+            state.tabSwitchCount++;
+            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            state.tabSwitchLog.push(`${timeStr} (${source})`);
+
+            // Show Spanish warning modal
+            document.getElementById('tabWarningModal').classList.remove('hidden');
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                recordTabViolation('Tab switch');
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            recordTabViolation('Window unfocused');
+        });
+
+        function closeTabWarningModal() {
+            document.getElementById('tabWarningModal').classList.add('hidden');
+        }
+
+        /**
+         * ====================================================================
+         * RENDER EXAM SECTIONS
+         * ====================================================================
+         */
+        function renderExamSections() {
+            const container = document.getElementById('sectionsContainer');
+            container.innerHTML = '';
+
+            EXAM_SECTIONS.forEach((sec, secIdx) => {
+                const sectionEl = document.createElement('div');
+                sectionEl.id = `sectionPanel-${secIdx}`;
+                sectionEl.className = 'hidden space-y-6';
+
+                // Section Title Card
+                let html = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-2">
+                            Section ${sec.number} of 3
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${sec.title}</h2>
+                        <p class="text-sm text-slate-500 mt-1">${sec.subtitle}</p>
+                    </div>
+                `;
+
+                // ---------- PART A: CHOOSE THE BEST OPTION ----------
+                html += `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Part A: Choose the Best Option</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Select the option that best completes each sentence.</p>
+                        </div>
+                        <div class="space-y-5">
+                `;
+
+                sec.mcq.forEach((q, qIdx) => {
+                    html += `
+                        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                <p class="text-sm sm:text-base font-medium text-slate-800">
+                                    <span class="font-bold text-indigo-600 mr-1.5">${qIdx + 1}.</span>
+                                    ${q.prompt}
+                                </p>
+                                <span id="badge-${q.id}" class="hidden shrink-0 text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full self-start sm:self-center">
+                                    Answer registered
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${q.options.map((opt, optIdx) => {
+                                    const letter = ['A', 'B', 'C', 'D'][optIdx];
+                                    const escapedOpt = opt.replace(/'/g, "\\'");
+                                    return `
+                                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 cursor-pointer transition">
+                                            <input
+                                                type="radio"
+                                                name="${q.id}"
+                                                value="${opt.replace(/"/g, '&quot;')}"
+                                                onchange="handleMcqSelect('${q.id}', '${escapedOpt}')"
+                                                class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                                            />
+                                            <span class="text-xs font-bold text-slate-400">${letter}.</span>
+                                            <span class="text-sm text-slate-800 font-medium">${opt}</span>
+                                        </label>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+
+                // ---------- PART B: MATCH THE SENTENCES ----------
+                const pool = shuffledMatchingPools[sec.id];
+                html += `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Part B: Match the Sentences</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${sec.matching.instruction}</p>
+                        </div>
+                        <div class="space-y-3.5">
+                `;
+
+                sec.matching.items.forEach((item, mIdx) => {
+                    html += `
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col md:flex-row md:items-center gap-3">
+                            <div class="flex-1 text-sm sm:text-base font-medium text-slate-800">
+                                <span class="font-bold text-indigo-600 mr-1.5">${mIdx + 1}.</span>
+                                ${item.left}
+                            </div>
+                            <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-2">
+                                <select
+                                    id="select-${item.id}"
+                                    onchange="handleMatchSelect('${item.id}', this.value)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition cursor-pointer"
+                                >
+                                    <option value="">-- Choose the matching ending --</option>
+                                    ${pool.map(end => `<option value="${end.replace(/"/g, '&quot;')}">${end}</option>`).join('')}
+                                </select>
+                                <span id="badge-${item.id}" class="hidden shrink-0 text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full self-start sm:self-center">
+                                    Registered
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+
+                // ---------- PART C: WRITE SENTENCES (PERSONAL INFO + 2ND OPPORTUNITY) ----------
+                html += `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Part C: Write Your Own Sentences</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                                Answer each prompt with a complete sentence based on your personal information. You have <strong>2 opportunities</strong> to register each sentence.
+                            </p>
+                        </div>
+                        <div class="space-y-5">
+                `;
+
+                sec.writing.forEach((w, wIdx) => {
+                    html += `
+                        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                                <div>
+                                    <p class="text-sm sm:text-base font-medium text-slate-800">
+                                        <span class="font-bold text-indigo-600 mr-1.5">${wIdx + 1}.</span>
+                                        ${w.prompt}
+                                    </p>
+                                    <p class="text-xs text-slate-500 mt-1 italic">${w.starter}</p>
+                                </div>
+                                <span id="badge-${w.id}" class="hidden shrink-0 text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full self-start">
+                                    Answer registered
+                                </span>
+                            </div>
+
+                            <textarea
+                                id="textarea-${w.id}"
+                                rows="2"
+                                placeholder="Write your complete sentence here..."
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition disabled:bg-slate-100 disabled:text-slate-600"
+                            ></textarea>
+
+                            <p id="err-${w.id}" class="hidden text-xs text-rose-600 font-medium">
+                                Please write a sentence before registering your answer.
+                            </p>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                <span id="attemptLabel-${w.id}" class="text-xs font-medium text-slate-500">
+                                    Opportunities used: 0 of 2
+                                </span>
+
+                                <div class="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        id="editBtn-${w.id}"
+                                        onclick="unlockSecondOpportunity('${w.id}')"
+                                        class="hidden px-4 py-2 rounded-xl border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
+                                    >
+                                        Use 2nd Opportunity
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="registerBtn-${w.id}"
+                                        onclick="registerWrittenSentence('${w.id}')"
+                                        class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                                    >
+                                        Register Answer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+
+                sectionEl.innerHTML = html;
+                container.appendChild(sectionEl);
+            });
+        }
+
+        /**
+         * ====================================================================
+         * INTERACTION HANDLERS (Registering Answers Without Instant Feedback)
+         * ====================================================================
+         */
+        function handleMcqSelect(questionId, value) {
+            state.mcqAnswers[questionId] = value;
+            document.getElementById(`badge-${questionId}`).classList.remove('hidden');
+            updateProgressCounters();
+            showToast('Answer registered.');
+        }
+
+        function handleMatchSelect(itemId, value) {
+            const badge = document.getElementById(`badge-${itemId}`);
+            if (value) {
+                state.matchingAnswers[itemId] = value;
+                badge.classList.remove('hidden');
+                showToast('Answer registered.');
+            } else {
+                delete state.matchingAnswers[itemId];
+                badge.classList.add('hidden');
+            }
+            updateProgressCounters();
+        }
+
+        function registerWrittenSentence(promptId) {
+            const textarea = document.getElementById(`textarea-${promptId}`);
+            const errEl = document.getElementById(`err-${promptId}`);
+            const badge = document.getElementById(`badge-${promptId}`);
+            const attemptLabel = document.getElementById(`attemptLabel-${promptId}`);
+            const registerBtn = document.getElementById(`registerBtn-${promptId}`);
+            const editBtn = document.getElementById(`editBtn-${promptId}`);
+
+            const text = textarea.value.trim();
+            if (!text) {
+                errEl.classList.remove('hidden');
+                textarea.focus();
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            const wState = state.writingState[promptId];
+            if (wState.attemptsUsed >= 2) return;
+
+            wState.text = text;
+            wState.attemptsUsed += 1;
+            wState.isLocked = true;
+
+            textarea.disabled = true;
+            badge.classList.remove('hidden');
+
+            if (wState.attemptsUsed === 1) {
+                badge.textContent = 'Answer registered (1/2)';
+                attemptLabel.textContent = 'Opportunities used: 1 of 2 — You may use your 2nd opportunity to revise if needed.';
+                registerBtn.classList.add('hidden');
+                editBtn.classList.remove('hidden');
+                showToast('Answer registered. You have 1 more opportunity if you wish to revise.');
+            } else {
+                badge.textContent = 'Final answer registered (2/2)';
+                attemptLabel.textContent = 'Opportunities used: 2 of 2 (Final answer registered)';
+                registerBtn.classList.add('hidden');
+                editBtn.classList.add('hidden');
+                showToast('Final answer registered.');
+            }
+
+            updateProgressCounters();
+        }
+
+        function unlockSecondOpportunity(promptId) {
+            const wState = state.writingState[promptId];
+            if (wState.attemptsUsed !== 1) return;
+
+            const textarea = document.getElementById(`textarea-${promptId}`);
+            const registerBtn = document.getElementById(`registerBtn-${promptId}`);
+            const editBtn = document.getElementById(`editBtn-${promptId}`);
+            const attemptLabel = document.getElementById(`attemptLabel-${promptId}`);
+
+            wState.isLocked = false;
+            textarea.disabled = false;
+            textarea.focus();
+
+            editBtn.classList.add('hidden');
+            registerBtn.classList.remove('hidden');
+            registerBtn.textContent = 'Register Final Answer (2nd Opportunity)';
+            attemptLabel.textContent = 'Using 2nd opportunity — Click "Register Final Answer" when ready.';
+        }
+
+        /**
+         * ====================================================================
+         * SECTION NAVIGATION & PROGRESS COUNTERS (No points shown)
+         * ====================================================================
+         */
+        function switchSection(index) {
+            state.currentSectionIndex = index;
+
+            EXAM_SECTIONS.forEach((_, i) => {
+                const panel = document.getElementById(`sectionPanel-${i}`);
+                const tab = document.getElementById(`tabBtn-${i}`);
+                if (i === index) {
+                    panel.classList.remove('hidden');
+                    tab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                    tab.classList.remove('bg-white', 'text-slate-700', 'hover:bg-slate-50');
+                } else {
+                    panel.classList.add('hidden');
+                    tab.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                    tab.classList.add('bg-white', 'text-slate-700', 'hover:bg-slate-50');
+                }
+            });
+
+            // Update Prev / Next button states
+            document.getElementById('prevSectionBtn').disabled = index === 0;
+            const nextBtn = document.getElementById('nextSectionBtn');
+            if (index === EXAM_SECTIONS.length - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateSection(delta) {
+            const next = state.currentSectionIndex + delta;
+            if (next >= 0 && next < EXAM_SECTIONS.length) {
+                switchSection(next);
+            }
+        }
+
+        function countSectionRegistered(sec) {
+            let count = 0;
+            sec.mcq.forEach(q => { if (state.mcqAnswers[q.id]) count++; });
+            sec.matching.items.forEach(m => { if (state.matchingAnswers[m.id]) count++; });
+            sec.writing.forEach(w => { if (state.writingState[w.id].attemptsUsed > 0) count++; });
+            return count;
+        }
+
+        function updateProgressCounters() {
+            let total = 0;
+            EXAM_SECTIONS.forEach((sec, idx) => {
+                const count = countSectionRegistered(sec);
+                total += count;
+                const pill = document.getElementById(`tabCount-${idx}`);
+                pill.textContent = `${count}/10`;
+            });
+            document.getElementById('totalRegisteredLabel').textContent = `${total} of 30 answers registered`;
+        }
+
+        /**
+         * ====================================================================
+         * SUBMISSION FLOW
+         * ====================================================================
+         */
+        function openSubmitModal() {
+            // Capture any typed-but-unregistered written drafts warning
+            let totalRegistered = 0;
+            EXAM_SECTIONS.forEach(sec => { totalRegistered += countSectionRegistered(sec); });
+
+            const summaryEl = document.getElementById('submitModalSummary');
+            if (totalRegistered < 30) {
+                summaryEl.textContent = `You have registered ${totalRegistered} of 30 items. Some answers are still unregistered. Are you sure you want to submit now?`;
+            } else {
+                summaryEl.textContent = `All 30 answers have been registered. Are you ready to submit your exam?`;
+            }
+
+            document.getElementById('submitConfirmModal').classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitConfirmModal').classList.add('hidden');
+        }
+
+        function finalizeExam(autoSubmitted) {
+            closeSubmitModal();
+            closeTabWarningModal();
+
+            // If student typed text in a writing box without clicking Register before time ran out, save it automatically
+            EXAM_SECTIONS.forEach(sec => {
+                sec.writing.forEach(w => {
+                    const ta = document.getElementById(`textarea-${w.id}`);
+                    if (ta && ta.value.trim() && !state.writingState[w.id].text) {
+                        state.writingState[w.id].text = ta.value.trim();
+                        state.writingState[w.id].attemptsUsed = 1;
+                    }
+                });
+            });
+
+            state.examActive = false;
+            state.examFinished = true;
+            state.endTime = new Date();
+            clearInterval(state.timerInterval);
+
+            document.getElementById('examView').classList.add('hidden');
+            document.getElementById('completionView').classList.remove('hidden');
+            document.getElementById('completedStudentName').textContent = state.studentName;
+
+            if (autoSubmitted) {
+                showToast('Time expired. Your answers have been automatically registered.');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * ====================================================================
+         * EVALUATION ENGINE (Executed ONLY when generating the PDF Report)
+         * ====================================================================
+         */
+        function evaluateWrittenSentence(text, conditionalType) {
+            if (!text || text.trim().length < 15) return false;
+            const lower = text.trim().toLowerCase();
+            const words = lower.split(/\s+/).filter(Boolean);
+            if (words.length < 5) return false;
+
+            const hasIfOrWhen = /\b(if|when)\b/.test(lower);
+            const hasIfOrUnless = /\b(if|unless)\b/.test(lower);
+            const hasWillFuture = /\b(will|won't|wont|'ll|ll|going to|can|may|might)\b/.test(lower) || /\bi'll\b|\bwe'll\b|\bthey'll\b|\bshe'll\b|\bhe'll\b/.test(lower);
+            const hasWouldModal = /\b(would|wouldn't|wouldnt|could|couldn't|might)\b/.test(lower) || /\bi'd\b|\bwe'd\b|\bthey'd\b|\bshe'd\b|\bhe'd\b/.test(lower);
+            const hasStrictWill = /\b(will|won't|wont)\b/.test(lower) || /\bi'll\b/.test(lower);
+            const hasStrictWould = /\b(would|wouldn't|wouldnt)\b/.test(lower);
+
+            if (conditionalType === 'zero') {
+                // Zero conditional: must use if/when, must NOT use will/would
+                return hasIfOrWhen && !hasStrictWill && !hasStrictWould;
+            }
+            if (conditionalType === 'first') {
+                // First conditional: must use if/unless + future modal, must NOT use would
+                return hasIfOrUnless && hasWillFuture && !hasStrictWould;
+            }
+            if (conditionalType === 'second') {
+                // Second conditional: must use if + would/could/might, must NOT use will
+                return /\bif\b/.test(lower) && hasWouldModal && !hasStrictWill;
+            }
+            return false;
+        }
+
+        function computeFullResults() {
+            let totalItems = 0;
+            let totalCorrect = 0;
+            const sectionResults = [];
+
+            EXAM_SECTIONS.forEach(sec => {
+                let secTotal = 0;
+                let secCorrect = 0;
+                const details = [];
+
+                // Part A: MCQ
+                sec.mcq.forEach((q, idx) => {
+                    secTotal++;
+                    totalItems++;
+                    const studentAns = state.mcqAnswers[q.id] || '(No answer)';
+                    const isCorrect = studentAns === q.correct;
+                    if (isCorrect) { secCorrect++; totalCorrect++; }
+                    details.push({
+                        part: `Part A - Q${idx + 1}`,
+                        prompt: q.prompt,
+                        studentAnswer: studentAns,
+                        correctAnswer: q.correct,
+                        isCorrect
+                    });
+                });
+
+                // Part B: Matching
+                sec.matching.items.forEach((m, idx) => {
+                    secTotal++;
+                    totalItems++;
+                    const studentAns = state.matchingAnswers[m.id] || '(No answer)';
+                    const isCorrect = studentAns === m.correct;
+                    if (isCorrect) { secCorrect++; totalCorrect++; }
+                    details.push({
+                        part: `Part B - Q${idx + 1}`,
+                        prompt: `${m.left} ...`,
+                        studentAnswer: studentAns,
+                        correctAnswer: m.correct,
+                        isCorrect
+                    });
+                });
+
+                // Part C: Writing
+                sec.writing.forEach((w, idx) => {
+                    secTotal++;
+                    totalItems++;
+                    const wState = state.writingState[w.id];
+                    const studentAns = wState.text ? `${wState.text} [Opportunities used: ${wState.attemptsUsed}/2]` : '(No answer)';
+                    const isCorrect = evaluateWrittenSentence(wState.text, w.type);
+                    if (isCorrect) { secCorrect++; totalCorrect++; }
+                    details.push({
+                        part: `Part C - Q${idx + 1}`,
+                        prompt: w.prompt,
+                        studentAnswer: studentAns,
+                        correctAnswer: w.modelStructure,
+                        isCorrect
+                    });
+                });
+
+                sectionResults.push({
+                    title: `Section ${sec.number}: ${sec.title}`,
+                    correct: secCorrect,
+                    total: secTotal,
+                    percentage: Math.round((secCorrect / secTotal) * 100),
+                    details
+                });
+            });
+
+            return {
+                totalCorrect,
+                totalItems,
+                overallPercentage: Math.round((totalCorrect / totalItems) * 100),
+                sectionResults
+            };
+        }
+
+        /**
+         * ====================================================================
+         * PDF REPORT GENERATION (jsPDF)
+         * ====================================================================
+         */
+        function generatePDFReport() {
+            const statusMsg = document.getElementById('pdfStatusMsg');
+            try {
+                if (!window.jspdf || !window.jspdf.jsPDF) {
+                    throw new Error('PDF library not loaded.');
+                }
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+                const results = computeFullResults();
+
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const margin = 45;
+                const contentWidth = pageWidth - margin * 2;
+                let y = 50;
+
+                function checkPageBreak(neededHeight) {
+                    if (y + neededHeight > pageHeight - 50) {
+                        doc.addPage();
+                        y = 50;
+                    }
+                }
+
+                // Header Banner
+                doc.setFillColor(15, 23, 42); // slate-900
+                doc.rect(0, 0, pageWidth, 88, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(15);
+                doc.text('CENTRO UNIVERSITARIO OCTAVIO PAZ', margin, 38);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(11);
+                doc.setTextColor(199, 210, 254); // indigo-200
+                doc.text('MODULE 3 EXAM — OFFICIAL RESULTS REPORT', margin, 58);
+
+                // Overall Percentage Badge in Header
+                doc.setFillColor(79, 70, 229); // indigo-600
+                doc.roundedRect(pageWidth - margin - 105, 22, 105, 44, 6, 6, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(18);
+                doc.text(`${results.overallPercentage}%`, pageWidth - margin - 52.5, 46, { align: 'center' });
+                doc.setFontSize(8);
+                doc.setFont('helvetica', 'normal');
+                doc.text('FINAL SCORE', pageWidth - margin - 52.5, 58, { align: 'center' });
+
+                y = 112;
+
+                // Student & Exam Metadata Box
+                const elapsedMs = (state.endTime || new Date()) - (state.startTime || new Date());
+                const elapsedMins = Math.max(1, Math.round(elapsedMs / 60000));
+                const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                doc.setDrawColor(226, 232, 240);
+                doc.setFillColor(248, 250, 252);
+                doc.roundedRect(margin, y, contentWidth, 74, 6, 6, 'FD');
+
+                doc.setTextColor(30, 41, 59);
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Student Name:', margin + 14, y + 22);
+                doc.setFont('helvetica', 'normal');
+                doc.text(state.studentName, margin + 95, y + 22);
+
+                doc.setFont('helvetica', 'bold');
+                doc.text('Date:', margin + 320, y + 22);
+                doc.setFont('helvetica', 'normal');
+                doc.text(dateStr, margin + 355, y + 22);
+
+                doc.setFont('helvetica', 'bold');
+                doc.text('Time Spent:', margin + 14, y + 42);
+                doc.setFont('helvetica', 'normal');
+                doc.text(`${elapsedMins} minute(s)`, margin + 95, y + 42);
+
+                doc.setFont('helvetica', 'bold');
+                doc.text('Overall Result:', margin + 320, y + 42);
+                doc.setFont('helvetica', 'normal');
+                doc.text(`${results.totalCorrect} / ${results.totalItems} (${results.overallPercentage}%)`, margin + 402, y + 42);
+
+                doc.setFont('helvetica', 'bold');
+                doc.text('Tab / Window Switches Registered:', margin + 14, y + 62);
+                doc.setFont('helvetica', 'normal');
+                if (state.tabSwitchCount > 0) {
+                    doc.setTextColor(185, 28, 28); // red-700
+                    doc.text(`${state.tabSwitchCount} incident(s) recorded`, margin + 190, y + 62);
+                } else {
+                    doc.setTextColor(21, 128, 61); // green-700
+                    doc.text('0 incidents recorded', margin + 190, y + 62);
+                }
+
+                y += 96;
+
+                // Section Breakdown Summary Table
+                doc.setTextColor(15, 23, 42);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.text('Section Performance Summary', margin, y);
+                y += 14;
+
+                results.sectionResults.forEach(sec => {
+                    doc.setFillColor(241, 245, 249);
+                    doc.roundedRect(margin, y, contentWidth, 24, 4, 4, 'F');
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(30, 41, 59);
+                    doc.text(sec.title, margin + 10, y + 15);
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(`${sec.correct} / ${sec.total} correct (${sec.percentage}%)`, pageWidth - margin - 10, y + 15, { align: 'right' });
+                    y += 30;
+                });
+
+                y += 10;
+
+                // Detailed Answer Review per Section
+                results.sectionResults.forEach(sec => {
+                    checkPageBreak(55);
+                    doc.setFillColor(30, 41, 59);
+                    doc.roundedRect(margin, y, contentWidth, 24, 4, 4, 'F');
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(10.5);
+                    doc.text(`${sec.title} — ${sec.percentage}%`, margin + 10, y + 16);
+                    y += 34;
+
+                    sec.details.forEach(item => {
+                        const promptLines = doc.splitTextToSize(`${item.part}: ${item.prompt}`, contentWidth - 85);
+                        const studentLines = doc.splitTextToSize(`Your Answer: ${item.studentAnswer}`, contentWidth - 20);
+                        const correctLines = doc.splitTextToSize(`Expected / Reference: ${item.correctAnswer}`, contentWidth - 20);
+
+                        const blockHeight = (promptLines.length * 12) + (studentLines.length * 12) + (correctLines.length * 12) + 22;
+                        checkPageBreak(blockHeight + 8);
+
+                        // Item box
+                        doc.setDrawColor(226, 232, 240);
+                        doc.setFillColor(255, 255, 255);
+                        doc.roundedRect(margin, y, contentWidth, blockHeight, 4, 4, 'FD');
+
+                        // Status Pill (CORRECT / INCORRECT)
+                        if (item.isCorrect) {
+                            doc.setFillColor(220, 252, 231); // green-100
+                            doc.setTextColor(22, 101, 52);   // green-800
+                        } else {
+                            doc.setFillColor(254, 226, 226); // red-100
+                            doc.setTextColor(153, 27, 27);   // red-800
+                        }
+                        doc.roundedRect(pageWidth - margin - 72, y + 8, 64, 16, 3, 3, 'F');
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(7.5);
+                        doc.text(item.isCorrect ? 'CORRECT' : 'INCORRECT', pageWidth - margin - 40, y + 19, { align: 'center' });
+
+                        // Question Text
+                        let innerY = y + 16;
+                        doc.setTextColor(15, 23, 42);
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(9);
+                        doc.text(promptLines, margin + 10, innerY);
+                        innerY += promptLines.length * 12 + 2;
+
+                        // Student Answer
+                        doc.setTextColor(51, 65, 85);
+                        doc.setFont('helvetica', 'normal');
+                        doc.setFontSize(8.8);
+                        doc.text(studentLines, margin + 10, innerY);
+                        innerY += studentLines.length * 12 + 2;
+
+                        // Expected Answer
+                        doc.setTextColor(79, 70, 229);
+                        doc.setFont('helvetica', 'italic');
+                        doc.setFontSize(8.5);
+                        doc.text(correctLines, margin + 10, innerY);
+
+                        y += blockHeight + 8;
+                    });
+
+                    y += 8;
+                });
+
+                // Save File
+                const safeName = state.studentName.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+                doc.save(`CUOP_Module3_Exam_Report_${safeName}.pdf`);
+                statusMsg.textContent = 'Your PDF report has been downloaded.';
+            } catch (err) {
+                console.error(err);
+                statusMsg.textContent = 'Unable to generate PDF automatically. Please ensure your browser allows downloads and try again.';
+            }
+        }
+    </script>
+</body>
+</html>
